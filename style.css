@@ -1,0 +1,144 @@
+:root {
+  --slidev-theme-primary: #8A0E12;
+  --unlp-primary: #8A0E12;
+  --unlp-primary-dark: #5B080B;
+  --unlp-primary-soft: #F9EFEF;
+  --unlp-primary-border: rgba(138, 14, 18, 0.22);
+  --unlp-ink: #201E1E;
+  --unlp-muted: #606062;
+}
+
+.slidev-layout {
+  color: var(--unlp-ink);
+}
+
+.slidev-layout h1 {
+  color: var(--unlp-primary);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.slidev-layout h2 {
+  color: var(--unlp-ink);
+  font-weight: 600;
+}
+
+.slidev-layout strong {
+  color: var(--unlp-ink);
+}
+
+.slidev-layout a {
+  border-color: var(--unlp-primary-border);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.slidev-layout a:hover {
+  color: var(--unlp-primary);
+  border-color: var(--unlp-primary);
+}
+
+/* Styled Table of Contents */
+.slidev-layout .slidev-toc-list {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+  margin-top: 1.25rem;
+  counter-reset: toc-counter;
+}
+
+.slidev-layout .slidev-toc-list .slidev-toc-item {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.slidev-layout .slidev-toc-list-level-1 > .slidev-toc-item {
+  counter-increment: toc-counter;
+  position: relative;
+  padding: 0.7rem 0.95rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.35;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(138, 14, 18, 0.14);
+  background: linear-gradient(90deg, rgba(138, 14, 18, 0.045) 0%, rgba(138, 14, 18, 0.01) 100%);
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.slidev-layout .slidev-toc-list-level-1 > .slidev-toc-item:hover {
+  border-color: var(--unlp-primary);
+  background: var(--unlp-primary-soft);
+}
+
+.slidev-layout .slidev-toc-list-level-1 > .slidev-toc-item > a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--unlp-ink);
+}
+
+.slidev-layout .slidev-toc-list-level-1 > .slidev-toc-item > a::before {
+  content: "0" counter(toc-counter);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.95rem;
+  height: 1.55rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  background: var(--unlp-primary);
+  border-radius: 0.35rem;
+}
+
+.slidev-layout .slidev-toc-list-level-1 > .slidev-toc-item > a > div {
+  display: block;
+  line-height: 1.35;
+}
+
+.slidev-layout .slidev-toc-list-level-1 > .slidev-toc-item > a:hover {
+  color: var(--unlp-primary);
+}
+
+.slidev-layout .slidev-toc-list-level-2 {
+  margin-top: 0.5rem;
+  margin-left: 2.7rem;
+  padding-left: 0;
+  border-left: 2px solid var(--unlp-primary-border);
+}
+
+.slidev-layout .slidev-toc-list-level-2 > .slidev-toc-item {
+  padding: 0.15rem 0 0.15rem 0.7rem;
+  line-height: 1.4;
+  font-size: 0.88rem;
+  color: var(--unlp-muted);
+}
+
+.slidev-layout .slidev-toc-list-level-2 > .slidev-toc-item > a {
+  border: none;
+  color: var(--unlp-muted);
+}
+
+.slidev-layout .slidev-toc-list-level-2 > .slidev-toc-item > a:hover {
+  color: var(--unlp-primary);
+}
+
+/* Dark mode fallback compatibility */
+.dark .slidev-layout {
+  color: #f3f4f6;
+}
+
+.dark .slidev-layout h1 {
+  color: #e2555a;
+}
+
+.dark .slidev-layout h2,
+.dark .slidev-layout strong,
+.dark .slidev-layout .slidev-toc-list-level-1 > .slidev-toc-item > a {
+  color: #f3f4f6;
+}
