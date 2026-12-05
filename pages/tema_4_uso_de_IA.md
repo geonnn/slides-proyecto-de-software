@@ -6,3 +6,344 @@ number: '04'
 # Uso responsable de IA
 
 Declaración de herramientas de IA utilizadas, prompts formulados y metodología empleada para auditar y corregir el código generado.
+
+---
+level: 2
+---
+
+# `AGENTS.md`: arquitectura, reglas y contexto único
+
+<div class="grid grid-cols-2 gap-5 mt-2 items-stretch">
+  <div class="rounded-xl border border-[#8A0E12]/20 bg-white p-4 shadow-sm flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-neutral-100">
+        <div class="flex items-center gap-2 text-[#8A0E12] font-bold text-sm">
+          <carbon:layers class="text-base" />
+          <span>Restricciones de diseño y arquitectura</span>
+        </div>
+        <span class="text-[10px] uppercase tracking-wider font-semibold text-[#606062]">Contrato técnico</span>
+      </div>
+      <div class="rounded-lg bg-[#1D1A1B] px-3 py-2 font-mono text-[10.5px] text-center mb-3 border border-white/10 text-neutral-200">
+        <span class="text-[#f5989b] font-bold">web</span>
+        <span class="text-neutral-500"> → </span>
+        <span class="text-sky-300 font-bold">core/services</span>
+        <span class="text-neutral-500"> → </span>
+        <span class="text-emerald-300 font-bold">queries</span>
+        <span class="text-neutral-500"> → </span>
+        <span class="text-amber-300 font-bold">models</span>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="grid grid-cols-12 items-start gap-2">
+          <span class="col-span-3 font-mono text-[10px] font-bold text-center py-0.5 rounded bg-[#8A0E12]/10 text-[#8A0E12] border border-[#8A0E12]/20">MVC</span>
+          <span class="col-span-9 text-[#201E1E] leading-snug"><code class="font-mono text-[10.5px]">core/</code> no importa Flask HTTP; validaciones de servidor en <code class="font-mono text-[10.5px]">validators.py</code> separado.</span>
+        </div>
+        <div class="grid grid-cols-12 items-start gap-2">
+          <span class="col-span-3 font-mono text-[10px] font-bold text-center py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">Auth</span>
+          <span class="col-span-9 text-[#201E1E] leading-snug">Prohibido <code class="font-mono text-[10.5px]">flask-login</code>: sesiones manuales con Flask-Session y Bearer token en la API.</span>
+        </div>
+        <div class="grid grid-cols-12 items-start gap-2">
+          <span class="col-span-3 font-mono text-[10px] font-bold text-center py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">UI</span>
+          <span class="col-span-9 text-[#201E1E] leading-snug">Portal Vue exclusivamente con <code class="font-mono text-[10.5px]">shadcn-vue@2.9.0</code> + Tailwind CSS vía CLI oficial.</span>
+        </div>
+        <div class="grid grid-cols-12 items-start gap-2">
+          <span class="col-span-3 font-mono text-[10px] font-bold text-center py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">Estilo</span>
+          <span class="col-span-9 text-[#201E1E] leading-snug">Código y docstrings en español, soft delete con índices parciales y Conventional Commits.</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 pt-2.5 border-t border-neutral-100 text-[11px] text-[#606062] leading-snug">
+      <strong class="text-[#201E1E]">Objetivo:</strong> evitar que los agentes inventen librerías, dupliquen lógica entre HTML y API o rompan convenciones.
+    </div>
+  </div>
+  <div class="rounded-xl border border-[#8A0E12]/25 bg-[#FCF8F8] p-4 shadow-sm flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-[#8A0E12]/12">
+        <div class="flex items-center gap-2 text-[#8A0E12] font-bold text-sm">
+          <carbon:document class="text-base" />
+          <span>Estado actual y rúbrica central</span>
+        </div>
+        <span class="text-[10px] uppercase tracking-wider font-semibold text-[#8A0E12]">Raíz del repo</span>
+      </div>
+      <div class="rounded-lg bg-white border border-[#8A0E12]/16 py-2 px-3 mb-3 grid grid-cols-3 divide-x divide-neutral-200 text-center">
+        <div>
+          <div class="font-mono text-lg font-bold text-[#8A0E12] leading-tight">1.533</div>
+          <div class="text-[10px] text-[#606062] font-medium">líneas vivas</div>
+        </div>
+        <div>
+          <div class="font-mono text-lg font-bold text-[#1D4ED8] leading-tight">85</div>
+          <div class="text-[10px] text-[#606062] font-medium">criterios CRI-XX</div>
+        </div>
+        <div>
+          <div class="font-mono text-lg font-bold text-emerald-700 leading-tight">E1 + E2</div>
+          <div class="text-[10px] text-[#606062] font-medium">39 + 46 ítems</div>
+        </div>
+      </div>
+      <div class="space-y-2 text-xs text-[#201E1E]">
+        <div class="flex items-start gap-2">
+          <carbon:list-checked class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Rúbrica embebida:</strong> los criterios de <code class="font-mono text-[10.5px]">CRITERIOS PS.xlsx</code> nunca se borran; se contrastan en cada tarea.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <carbon:checkmark-outline class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Estado con evidencia:</strong> diferencia lo probado (pytest, PostgreSQL, Chrome), lo inspeccionado y los pendientes P1/P2.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <carbon:tool-box class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Reglas de herramientas:</strong> activa <code class="font-mono text-[10.5px]">ponytail</code> y obliga a consultar <code class="font-mono text-[10.5px]">graphify</code> antes de explorar a ciegas.</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 rounded-lg bg-[#1D1A1B] text-neutral-100 px-3 py-2 font-mono text-[10.5px] border border-[#8A0E12]/30 flex items-center justify-between gap-2">
+      <span><span class="text-[#f0767a]">CLAUDE.md</span> → <span class="text-emerald-300">@AGENTS.md</span></span>
+      <span class="text-neutral-400 text-[10px]">contexto compartido entre agentes</span>
+    </div>
+  </div>
+</div>
+
+---
+level: 2
+clicks: 3
+---
+
+# Ciclo vivo de `AGENTS.md`: siempre sincronizado
+
+<AiAgentsLifecycle class="mt-2" />
+
+---
+level: 2
+clicks: 2
+---
+
+# Issues y documentación como fuente de verdad
+
+<AiSpecWorkflow class="mt-1.5" />
+
+---
+level: 2
+---
+
+# Skills y herramientas para optimizar a los agentes
+
+<div class="rounded-xl bg-[#FCF8F8] border border-[#8A0E12]/18 px-4 py-2.5 mt-1.5 flex items-center justify-between gap-4 text-xs">
+  <div class="flex items-center gap-2.5 text-[#201E1E]">
+    <carbon:tool-box class="text-[#8A0E12] text-base shrink-0" />
+    <span>Complementamos <code class="font-mono text-[#8A0E12] font-semibold">AGENTS.md</code> con <strong>skills y utilidades</strong> para reducir consumo de tokens, navegar el repo con precisión y sostener calidad visual.</span>
+  </div>
+  <span class="shrink-0 font-mono text-[10.5px] px-2 py-0.5 rounded bg-[#8A0E12]/10 text-[#8A0E12] font-semibold">3 herramientas clave</span>
+</div>
+
+<div class="grid grid-cols-3 gap-4 mt-3 items-stretch">
+  <div class="rounded-xl border border-neutral-300/90 border-t-3 border-t-[#201E1E] bg-white px-3.5 py-3 shadow-sm flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-[#201E1E] text-white">ponytail</span>
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-[#606062]">Menor diff</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs font-semibold text-[#201E1E] mb-1.5">
+        <carbon:cut class="text-[#201E1E] shrink-0" />
+        <span>Lazy senior dev mode</span>
+      </div>
+      <p class="text-[11.5px] text-[#201E1E] !leading-snug !my-1">
+        Prioriza el <strong>cambio mínimo completo</strong>, reutiliza código del proyecto y evita abstracciones innecesarias o respuestas infladas.
+      </p>
+    </div>
+    <div class="mt-2.5 pt-2 border-t border-neutral-100 text-[10.5px] text-[#606062] leading-snug">
+      <strong class="text-[#201E1E]">Impacto:</strong> menos tokens de salida, diffs acotados y cierre explícito de riesgos u omisiones.
+    </div>
+  </div>
+  <div class="rounded-xl border border-[#8A0E12]/25 border-t-3 border-t-[#8A0E12] bg-[#FCF8F8] px-3.5 py-3 shadow-sm flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-[#8A0E12] text-white">graphify</span>
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-[#8A0E12]">Contexto</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs font-semibold text-[#8A0E12] mb-1.5">
+        <carbon:chart-relationship class="text-[#8A0E12] shrink-0" />
+        <span>Grafo de conocimiento local</span>
+      </div>
+      <p class="text-[11.5px] text-[#201E1E] !leading-snug !my-1">
+        Indexa módulos, relaciones y rutas de dependencia en <code class="font-mono text-[10.5px]">graphify-out/</code> para consultar antes de hacer búsquedas masivas.
+      </p>
+    </div>
+    <div class="mt-2.5 pt-2 border-t border-[#8A0E12]/12 text-[10.5px] text-[#606062] leading-snug">
+      <strong class="text-[#8A0E12]">Impacto:</strong> ahorra tokens de entrada y se actualiza localmente a <strong>0 costo de API</strong>.
+    </div>
+  </div>
+  <div class="rounded-xl border border-[#1D4ED8]/25 border-t-3 border-t-[#1D4ED8] bg-white px-3.5 py-3 shadow-sm flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-[#1D4ED8] text-white">design-taste</span>
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8]">Directivas UI</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] mb-1.5">
+        <carbon:color-palette class="text-[#1D4ED8] shrink-0" />
+        <span>Estándar visual anti-slop</span>
+      </div>
+      <p class="text-[11.5px] text-[#201E1E] !leading-snug !my-1">
+        Fija reglas concretas de tipografía, contraste, jerarquía y estados de interfaz para evitar diseños genéricos generados por IA.
+      </p>
+    </div>
+    <div class="mt-2.5 pt-2 border-t border-neutral-100 text-[10.5px] text-[#606062] leading-snug">
+      <strong class="text-[#1D4ED8]">Impacto:</strong> vistas coherentes y accesibles integradas sobre <code class="font-mono text-[10.5px]">shadcn-vue</code> + Tailwind.
+    </div>
+  </div>
+</div>
+
+<div class="mt-3 rounded-lg bg-[#1D1A1B] text-neutral-200 px-4 py-2 text-[11px] flex items-center justify-between border border-white/10">
+  <span>Versionadas a nivel proyecto en <span class="font-mono font-semibold text-[#f5989b]">.agents/skills/</span> y registradas en <span class="font-mono font-semibold text-emerald-300">skills-lock.json</span>.</span>
+  <span class="font-mono text-[10px] text-neutral-400 shrink-0">disponibles para todo el equipo</span>
+</div>
+
+---
+level: 2
+---
+
+# Ahorro de tokens y contexto: `ponytail` y `graphify`
+
+<div class="grid grid-cols-2 gap-5 mt-2 items-stretch">
+  <div class="rounded-xl border border-neutral-300/90 bg-white p-4 shadow-sm flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-neutral-100">
+        <div class="flex items-center gap-2 text-[#201E1E] font-bold text-sm">
+          <carbon:cut class="text-base text-[#8A0E12]" />
+          <span>ponytail</span>
+        </div>
+        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-neutral-100 text-[#201E1E] border border-neutral-200 font-semibold">lite · full · ultra</span>
+      </div>
+      <div class="rounded-lg bg-[#F9EFEF] border border-[#8A0E12]/16 px-2 py-2 mb-3 text-[10px] font-mono text-center text-[#201E1E] whitespace-nowrap">
+        <span class="font-bold text-[#8A0E12]">1.</span> ¿Necesario? → <span class="font-bold text-[#8A0E12]">2.</span> Reutilizar → <span class="font-bold text-[#8A0E12]">3.</span> Stdlib → <span class="font-bold text-[#8A0E12]">4.</span> Mínimo
+      </div>
+      <div class="space-y-2 text-xs text-[#201E1E]">
+        <div class="flex items-start gap-2">
+          <carbon:clean class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Cero sobre-ingeniería:</strong> elimina wrappers, flags y código "por las dudas"; modifica solo el alcance necesario.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <carbon:security class="text-emerald-700 shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Nunca recorta:</strong> validaciones en bordes de confianza, seguridad, accesibilidad ni manejo de errores.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <carbon:warning-alt class="text-amber-700 shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Cierre transparente:</strong> declara en 1–2 líneas qué se omitió o no se verificó y qué riesgo implica.</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 pt-2.5 border-t border-neutral-100 text-[11px] text-[#606062] leading-snug">
+      <strong class="text-[#201E1E]">Resultado:</strong> menos tokens en generación/revisión y cambios focalizados fáciles de auditar.
+    </div>
+  </div>
+  <div class="rounded-xl border border-[#8A0E12]/25 bg-[#FCF8F8] p-4 shadow-sm flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#8A0E12]/12">
+        <div class="flex items-center gap-2 text-[#8A0E12] font-bold text-sm">
+          <carbon:chart-relationship class="text-base" />
+          <span>graphify</span>
+        </div>
+        <span class="text-[10px] uppercase tracking-wider font-semibold text-[#8A0E12]">Grafo real del repo</span>
+      </div>
+      <div class="rounded-lg bg-white border border-[#8A0E12]/16 py-2 px-2 mb-3 grid grid-cols-4 divide-x divide-neutral-200 text-center">
+        <div>
+          <div class="font-mono text-base font-bold text-[#201E1E] leading-tight">301</div>
+          <div class="text-[9.5px] text-[#606062]">archivos</div>
+        </div>
+        <div>
+          <div class="font-mono text-base font-bold text-[#8A0E12] leading-tight">3.252</div>
+          <div class="text-[9.5px] text-[#606062]">nodos</div>
+        </div>
+        <div>
+          <div class="font-mono text-base font-bold text-[#1D4ED8] leading-tight">6.460</div>
+          <div class="text-[9.5px] text-[#606062]">aristas</div>
+        </div>
+        <div>
+          <div class="font-mono text-base font-bold text-emerald-700 leading-tight">0</div>
+          <div class="text-[9.5px] text-[#606062]">tokens API</div>
+        </div>
+      </div>
+      <div class="space-y-2 text-xs text-[#201E1E]">
+        <div class="flex items-start gap-2">
+          <carbon:checkmark-outline class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Consulta dirigida:</strong> traza flujos y dependencias en 170 comunidades antes de hacer <code class="font-mono text-[10.5px]">grep</code>/<code class="font-mono text-[10.5px]">find</code> a ciegas.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <carbon:renew class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Solo local e incremental:</strong> ignorado en Git (<code class="font-mono text-[10.5px]">.graphifyignore</code>); se refresca con hook <code class="font-mono text-[10.5px]">post-commit</code>.</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 rounded-lg bg-[#1D1A1B] text-neutral-100 px-3 py-2 font-mono text-[10px] space-y-0.5 border border-[#8A0E12]/30">
+      <div><span class="text-[#f0767a]">$</span> graphify query "flujo autorizacion pedidos"</div>
+      <div><span class="text-[#f0767a]">$</span> graphify path "ListadoAutorizaciones.vue" "Solicitud"</div>
+      <div><span class="text-[#f0767a]">$</span> graphify update . <span class="text-neutral-400"># actualiza sin consumir tokens</span></div>
+    </div>
+  </div>
+</div>
+
+---
+level: 2
+---
+
+# Directivas de diseño: `design-taste` y `shadcn-vue`
+
+<div class="grid grid-cols-2 gap-5 mt-2 items-stretch">
+  <div class="rounded-xl border border-[#1D4ED8]/25 bg-white p-4 shadow-sm flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-neutral-100">
+        <div class="flex items-center gap-2 text-[#1D4ED8] font-bold text-sm">
+          <carbon:color-palette class="text-base" />
+          <span>design-taste (taste-skill)</span>
+        </div>
+        <span class="text-[10px] uppercase tracking-wider font-semibold text-[#1D4ED8]">Anti-"AI slop"</span>
+      </div>
+      <div class="space-y-2 text-xs text-[#201E1E]">
+        <div class="flex items-start gap-2">
+          <span class="text-[#8A0E12] font-bold shrink-0">✕</span>
+          <span class="leading-snug"><strong>Erradica clichés de IA:</strong> sin tarjetas genéricas repetitivas, gradientes violetas/neón, emojis decorativos ni textos sin jerarquía.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="text-[#1D4ED8] font-bold shrink-0">✓</span>
+          <span class="leading-snug"><strong>Calibración visual:</strong> paleta consistente con un único acento, contraste verificado y escala tipográfica clara en español.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="text-[#1D4ED8] font-bold shrink-0">✓</span>
+          <span class="leading-snug"><strong>Estados completos:</strong> obliga a diseñar carga, estado vacío, validación junto al campo y recuperación ante errores.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <carbon:view class="text-[#1D4ED8] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Inspección real en navegador:</strong> capturas y control de desbordes en <code class="font-mono text-[10.5px]">390 / 900 / 1440 px</code>.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rounded-xl border border-[#8A0E12]/25 bg-[#FCF8F8] p-4 shadow-sm flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#8A0E12]/12">
+        <div class="flex items-center gap-2 text-[#8A0E12] font-bold text-sm">
+          <carbon:touch-1 class="text-base" />
+          <span>Integración con el stack del proyecto</span>
+        </div>
+        <span class="text-[10px] uppercase tracking-wider font-semibold text-[#8A0E12]">Portal Vue 3</span>
+      </div>
+      <div class="space-y-2 text-xs text-[#201E1E]">
+        <div class="flex items-start gap-2">
+          <carbon:code-reference class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Stack único:</strong> <code class="font-mono text-[10.5px]">shadcn-vue@2.9.0</code> + <code class="font-mono text-[10.5px]">reka-ui</code> + Tailwind CSS 4; primitivas instaladas siempre vía CLI oficial.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <carbon:checkmark-outline class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>3 cortes responsive:</strong> móvil (&lt; 767 px), tablet (768–1024 px) y escritorio (&gt; 1025 px), con tablas adaptadas a tarjetas.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <carbon:checkmark-outline class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
+          <span class="leading-snug"><strong>Accesibilidad táctil:</strong> HTML5 semántico, controles &ge; 48 × 48 px y teclado propio &ge; 56 × 56 px en el Kiosco de Entregas.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-3 rounded-xl bg-[#1D1A1B] text-white px-4 py-2.5 border border-[#8A0E12]/35 flex items-center justify-between gap-4">
+  <div class="flex items-center gap-2.5 text-xs text-neutral-100">
+    <carbon:bot class="text-[#f5989b] text-base shrink-0" />
+    <span><span class="font-bold text-white">Síntesis del uso de IA:</span> contexto vivo en <span class="font-mono font-semibold text-[#f5989b]">AGENTS.md</span> + requisitos como fuente de verdad + skills especializadas = código consistente, económico y auditable.</span>
+  </div>
+</div>
