@@ -21,7 +21,6 @@ level: 2
           <carbon:layers class="text-base" />
           <span>Restricciones de diseño y arquitectura</span>
         </div>
-        <span class="text-[10px] uppercase tracking-wider font-semibold text-[#606062]">Contrato técnico</span>
       </div>
       <div class="rounded-lg bg-[#1D1A1B] px-3 py-2 font-mono text-[10.5px] text-center mb-3 border border-white/10 text-neutral-200">
         <span class="text-[#f5989b] font-bold">web</span>
@@ -38,8 +37,8 @@ level: 2
           <span class="col-span-9 text-[#201E1E] leading-snug"><code class="font-mono text-[10.5px]">core/</code> no importa Flask HTTP; validaciones de servidor en <code class="font-mono text-[10.5px]">validators.py</code> separado.</span>
         </div>
         <div class="grid grid-cols-12 items-start gap-2">
-          <span class="col-span-3 font-mono text-[10px] font-bold text-center py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">Auth</span>
-          <span class="col-span-9 text-[#201E1E] leading-snug">Prohibido <code class="font-mono text-[10.5px]">flask-login</code>: sesiones manuales con Flask-Session y Bearer token en la API.</span>
+          <span class="col-span-3 font-mono text-[10px] font-bold text-center py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">Estructura</span>
+          <span class="col-span-9 text-[#201E1E] leading-snug">Carpetas por capa y dominio: <code class="font-mono text-[10.5px]">admin/</code> (<code class="font-mono text-[10.5px]">core/</code>, <code class="font-mono text-[10.5px]">web/</code>, <code class="font-mono text-[10.5px]">tests/</code>) y <code class="font-mono text-[10.5px]">portal/src/modules/</code>.</span>
         </div>
         <div class="grid grid-cols-12 items-start gap-2">
           <span class="col-span-3 font-mono text-[10px] font-bold text-center py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">UI</span>
