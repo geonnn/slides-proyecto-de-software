@@ -128,7 +128,6 @@ level: 2
     <carbon:tool-box class="text-[#8A0E12] text-base shrink-0" />
     <span>Complementamos <code class="font-mono text-[#8A0E12] font-semibold">AGENTS.md</code> con <strong>skills y utilidades</strong> para reducir consumo de tokens, navegar el repo con precisión y sostener calidad visual.</span>
   </div>
-  <span class="shrink-0 font-mono text-[10.5px] px-2 py-0.5 rounded bg-[#8A0E12]/10 text-[#8A0E12] font-semibold">3 herramientas clave</span>
 </div>
 
 <div class="grid grid-cols-3 gap-4 mt-3 items-stretch">
@@ -165,7 +164,7 @@ level: 2
       </p>
     </div>
     <div class="mt-2.5 pt-2 border-t border-[#8A0E12]/12 text-[10.5px] text-[#606062] leading-snug">
-      <strong class="text-[#8A0E12]">Impacto:</strong> ahorra tokens de entrada y se actualiza localmente a <strong>0 costo de API</strong>.
+      <strong class="text-[#8A0E12]">Impacto:</strong> ahorra tokens de entrada y se actualiza localmente.
     </div>
   </div>
   <div class="rounded-xl border border-[#1D4ED8]/25 border-t-3 border-t-[#1D4ED8] bg-white px-3.5 py-3 shadow-sm flex flex-col justify-between">
@@ -176,10 +175,10 @@ level: 2
       </div>
       <div class="flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] mb-1.5">
         <carbon:color-palette class="text-[#1D4ED8] shrink-0" />
-        <span>Estándar visual anti-slop</span>
+        <span>Estándar visual</span>
       </div>
       <p class="text-[11.5px] text-[#201E1E] !leading-snug !my-1">
-        Fija reglas concretas de tipografía, contraste, jerarquía y estados de interfaz para evitar diseños genéricos generados por IA.
+        Fija reglas concretas de tipografía, contraste, jerarquía y estados de interfaz para evitar diseños genéricos y poco accesibles.
       </p>
     </div>
     <div class="mt-2.5 pt-2 border-t border-neutral-100 text-[10.5px] text-[#606062] leading-snug">
@@ -207,7 +206,7 @@ level: 2
           <carbon:cut class="text-base text-[#8A0E12]" />
           <span>ponytail</span>
         </div>
-        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-neutral-100 text-[#201E1E] border border-neutral-200 font-semibold">lite · full · ultra</span>
+        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-neutral-100 text-[#201E1E] border border-neutral-200 font-semibold">tres modos: lite - full - ultra</span>
       </div>
       <div class="rounded-lg bg-[#F9EFEF] border border-[#8A0E12]/16 px-2 py-2 mb-3 text-[10px] font-mono text-center text-[#201E1E] whitespace-nowrap">
         <span class="font-bold text-[#8A0E12]">1.</span> ¿Necesario? → <span class="font-bold text-[#8A0E12]">2.</span> Reutilizar → <span class="font-bold text-[#8A0E12]">3.</span> Stdlib → <span class="font-bold text-[#8A0E12]">4.</span> Mínimo
@@ -279,6 +278,26 @@ level: 2
 
 ---
 level: 2
+class: '!pt-6 !pb-12 !px-10'
+---
+
+<div class="flex items-baseline justify-between gap-4 mb-2">
+  <h1 class="!text-2xl !my-0">Grafo de conocimiento en <code class="font-mono">graphify</code></h1>
+  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#8A0E12]/10 text-[#8A0E12] font-semibold shrink-0">3.252 nodos · 6.460 aristas · 170 comunidades</span>
+</div>
+
+<div class="w-full flex justify-center">
+  <div class="rounded-xl overflow-hidden border border-[#8A0E12]/25 shadow-md bg-[#0f1018] inline-flex">
+    <img
+      src="/graphify.png"
+      alt="Visualización del grafo de conocimiento de graphify del repositorio (3.252 nodos, 6.460 aristas y 170 comunidades)"
+      class="max-h-[420px] w-auto object-contain block"
+    />
+  </div>
+</div>
+
+---
+level: 2
 ---
 
 # Directivas de diseño: `design-taste` y `shadcn-vue`
@@ -291,7 +310,6 @@ level: 2
           <carbon:color-palette class="text-base" />
           <span>design-taste (taste-skill)</span>
         </div>
-        <span class="text-[10px] uppercase tracking-wider font-semibold text-[#1D4ED8]">Anti-"AI slop"</span>
       </div>
       <div class="space-y-2 text-xs text-[#201E1E]">
         <div class="flex items-start gap-2">
@@ -320,7 +338,6 @@ level: 2
           <carbon:touch-1 class="text-base" />
           <span>Integración con el stack del proyecto</span>
         </div>
-        <span class="text-[10px] uppercase tracking-wider font-semibold text-[#8A0E12]">Portal Vue 3</span>
       </div>
       <div class="space-y-2 text-xs text-[#201E1E]">
         <div class="flex items-start gap-2">

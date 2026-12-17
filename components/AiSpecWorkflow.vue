@@ -62,7 +62,7 @@ function goToStep(index: number) {
         </button>
       </div>
       <span class="text-[11px] text-[#606062]">
-        Enfoque adoptado en Etapa 1 y Etapa 2
+        Enfoque adoptado en todo el proyecto
       </span>
     </div>
 
@@ -77,7 +77,7 @@ function goToStep(index: number) {
                 Prompts específicos por tarea
               </div>
               <div class="text-[11px] text-neutral-500 mt-0.5">
-                Redacción manual ad-hoc en cada chat
+                Redacción manual en cada chat
               </div>
             </div>
             <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-neutral-100 text-neutral-600 border border-neutral-200">
@@ -88,7 +88,7 @@ function goToStep(index: number) {
           <svg viewBox="0 0 380 116" class="w-full h-auto my-0.5">
             <!-- Prompt box -->
             <rect x="10" y="32" width="98" height="52" rx="8" fill="#F4F4F5" stroke="#A1A1AA" stroke-width="1.5" />
-            <text x="59" y="54" fill="#3F3F46" class="sw-node">Prompt ad-hoc</text>
+            <text x="59" y="54" fill="#3F3F46" class="sw-node">Prompt</text>
             <text x="59" y="70" fill="#71717A" class="sw-sub">copiado a mano</text>
 
             <!-- Arrow 1 -->
@@ -255,16 +255,6 @@ function goToStep(index: number) {
           >revisor-codigo</span>, máx. 3 rondas).
         </div>
       </div>
-      <span
-        class="hidden sm:inline-block shrink-0 font-mono text-[10px] font-semibold px-2.5 py-1 rounded border"
-        :class="
-          showAudit
-            ? 'bg-white/10 border-white/20 text-emerald-300'
-            : 'bg-white border-neutral-200 text-neutral-500'
-        "
-      >
-        APROBADO | CAMBIOS REQUERIDOS
-      </span>
     </div>
   </div>
 </template>
