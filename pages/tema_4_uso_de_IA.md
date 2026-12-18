@@ -9,6 +9,71 @@ Declaración de herramientas de IA utilizadas, prompts formulados y metodología
 
 ---
 level: 2
+class: '!pt-6 !pb-16 !px-10'
+---
+
+# Cómo interactuamos con los modelos
+
+<div class="grid grid-cols-2 gap-3 mt-2 items-stretch">
+  <div class="rounded-xl border border-[#1D4ED8]/25 bg-[#F5F8FF] px-4 py-3 shadow-sm">
+    <div class="flex items-center justify-between mb-1.5">
+      <div class="flex items-center gap-2 text-[#1D4ED8] font-bold text-sm"><carbon:code class="text-lg" /><span>Agentes dentro del IDE</span></div>
+      <span class="font-mono text-[10px] font-bold tracking-wide rounded bg-white border border-[#1D4ED8]/20 px-2 py-1 text-[#1D4ED8]">CODEX</span>
+    </div>
+    <p class="text-[11px] text-[#201E1E] !leading-snug !my-0">Conversamos con el agente desde el editor, con el repositorio y el archivo abierto como contexto. Al seleccionar líneas, enfocamos la consulta en ese fragmento.</p>
+  </div>
+  <div class="rounded-xl border border-[#8A0E12]/20 bg-[#FCF8F8] px-4 py-3 shadow-sm">
+    <div class="flex items-center justify-between mb-1.5">
+      <div class="flex items-center gap-2 text-[#8A0E12] font-bold text-sm"><carbon:terminal class="text-lg" /><span>Agentes desde la terminal</span></div>
+      <div class="flex gap-1.5"><span class="font-mono text-[9px] font-bold rounded bg-white border border-[#8A0E12]/20 px-1.5 py-1 text-[#8A0E12]">AGY CLI</span><span class="font-mono text-[9px] font-bold rounded bg-white border border-neutral-300 px-1.5 py-1 text-[#201E1E]">OPENCODE</span></div>
+    </div>
+    <p class="text-[11px] text-[#201E1E] !leading-snug !my-0">Usamos CLIs para interactuar con los modelos en el flujo de comandos y trabajar directamente sobre el contexto del proyecto.</p>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 gap-4 mt-2 items-stretch">
+  <div class="rounded-xl border border-[#8A0E12]/20 bg-[#FCF8F8] p-3 shadow-sm">
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-[#8A0E12]/12">
+      <div class="flex items-center gap-2 text-[#8A0E12] font-bold text-sm"><carbon:chat class="text-base" /><span>Cómo formulamos el pedido</span></div>
+      <span class="text-[9px] uppercase tracking-wider font-semibold text-[#606062]">de lo general a lo concreto</span>
+    </div>
+    <div class="flex items-center gap-2 rounded-lg bg-[#F5F8FF] border border-[#1D4ED8]/20 px-2.5 py-1.5 mb-1.5">
+      <span class="font-mono text-[8px] font-bold tracking-wide text-[#1D4ED8] rounded bg-white border border-[#1D4ED8]/20 px-1.5 py-0.5 shrink-0">OPCIONAL</span>
+      <span class="text-[10px] text-[#201E1E]"><strong>Modo Plan:</strong> analizar el enfoque antes de editar, cuando la tarea lo requiere.</span>
+    </div>
+    <div class="space-y-1.5">
+      <div class="flex items-center gap-2 rounded-lg bg-white border border-neutral-200 px-2.5 py-1.5"><span class="flex items-center justify-center rounded-full bg-[#8A0E12]/10 text-[#8A0E12] font-mono font-bold text-[10px] w-5 h-5 shrink-0">1</span><span class="text-[11px] text-[#201E1E]"><strong>Herramientas:</strong> skill o comando, si aporta al caso.</span></div>
+      <div class="flex items-center gap-2 rounded-lg bg-white border border-neutral-200 px-2.5 py-1.5"><span class="flex items-center justify-center rounded-full bg-[#8A0E12]/10 text-[#8A0E12] font-mono font-bold text-[10px] w-5 h-5 shrink-0">2</span><span class="text-[11px] text-[#201E1E]"><strong>Referencias:</strong> archivo, líneas, imagen o issue.</span></div>
+      <div class="flex items-center gap-2 rounded-lg bg-white border border-neutral-200 px-2.5 py-1.5"><span class="flex items-center justify-center rounded-full bg-[#8A0E12]/10 text-[#8A0E12] font-mono font-bold text-[10px] w-5 h-5 shrink-0">3</span><span class="text-[11px] text-[#201E1E]"><strong>Objetivo:</strong> qué comportamiento resolver.</span></div>
+      <div class="flex items-center gap-2 rounded-lg bg-white border border-neutral-200 px-2.5 py-1.5"><span class="flex items-center justify-center rounded-full bg-[#8A0E12]/10 text-[#8A0E12] font-mono font-bold text-[10px] w-5 h-5 shrink-0">4</span><span class="text-[11px] text-[#201E1E]"><strong>Resultado:</strong> cómo debería comportarse.</span></div>
+    </div>
+  </div>
+
+  <div class="rounded-xl border border-[#201E1E] bg-[#201E1E] p-3 shadow-md text-white flex flex-col">
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/15">
+      <div class="flex items-center gap-2 font-bold text-sm"><carbon:terminal class="text-base text-[#f5989b]" /><span>Ejemplo de prompt</span></div>
+      <span class="font-mono text-[9px] uppercase tracking-wider text-neutral-400">referencia + intención</span>
+    </div>
+    <div class="rounded-lg bg-[#353136] border border-white/15 p-3 font-mono text-[10.5px] leading-snug text-neutral-100">
+      <div class="text-[#f5989b] font-bold mb-1">/ponytail lite @portal/src/modules/autorizaciones/AutorizacionForm.vue:42-68</div>
+      <p class="!my-1.5">El mensaje de error desaparece al volver a editar, aunque el valor siga siendo inválido. Ajusta el estado para que el mensaje se mantenga hasta corregir el campo, siguiendo el patrón de validación del formulario de pedidos.</p>
+      <p class="!my-1.5 text-sky-200">@design-taste Revisa que los estados de error y corrección se distingan con claridad.</p>
+    </div>
+  <div class="mt-2 text-[9.5px] text-neutral-400 leading-snug">Las referencias y los comandos se adaptan a la interfaz del agente; las reglas generales del proyecto ya viven en <code class="font-mono text-[#F54927]">AGENTS.md</code>.</div>
+  </div>
+</div>
+
+---
+level: 2
+clicks: 2
+---
+
+# Issues y documentación como fuente de verdad
+
+<AiSpecWorkflow class="mt-1.5" />
+
+---
+level: 2
 ---
 
 # `AGENTS.md`: arquitectura, reglas y contexto único
@@ -84,7 +149,7 @@ level: 2
         </div>
         <div class="flex items-start gap-2">
           <carbon:checkmark-outline class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
-          <span class="leading-snug"><strong>Estado con evidencia:</strong> diferencia lo probado (pytest, PostgreSQL, Chrome), lo inspeccionado y los pendientes P1/P2.</span>
+          <span class="leading-snug"><strong>Revisión humana:</strong> revisamos el diff y la evidencia; distinguimos lo probado (pytest, PostgreSQL, Chrome), lo inspeccionado y los pendientes P1/P2.</span>
         </div>
         <div class="flex items-start gap-2">
           <carbon:tool-box class="text-[#8A0E12] shrink-0 mt-0.5 text-sm" />
@@ -107,15 +172,6 @@ clicks: 3
 # Ciclo vivo de `AGENTS.md`: siempre sincronizado
 
 <AiAgentsLifecycle class="mt-2" />
-
----
-level: 2
-clicks: 2
----
-
-# Issues y documentación como fuente de verdad
-
-<AiSpecWorkflow class="mt-1.5" />
 
 ---
 level: 2
@@ -209,7 +265,7 @@ level: 2
         <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-neutral-100 text-[#201E1E] border border-neutral-200 font-semibold">tres modos: lite - full - ultra</span>
       </div>
       <div class="rounded-lg bg-[#F9EFEF] border border-[#8A0E12]/16 px-2 py-2 mb-3 text-[10px] font-mono text-center text-[#201E1E] whitespace-nowrap">
-        <span class="font-bold text-[#8A0E12]">1.</span> ¿Necesario? → <span class="font-bold text-[#8A0E12]">2.</span> Reutilizar → <span class="font-bold text-[#8A0E12]">3.</span> Stdlib → <span class="font-bold text-[#8A0E12]">4.</span> Mínimo
+        <span class="font-bold text-[#8A0E12]">1.</span> ¿Necesario? → <span class="font-bold text-[#8A0E12]">2.</span> Reutilizar → <span class="font-bold text-[#8A0E12]">3.</span> stdlib → <span class="font-bold text-[#8A0E12]">4.</span> Mínimo
       </div>
       <div class="space-y-2 text-xs text-[#201E1E]">
         <div class="flex items-start gap-2">
@@ -222,7 +278,7 @@ level: 2
         </div>
         <div class="flex items-start gap-2">
           <carbon:warning-alt class="text-amber-700 shrink-0 mt-0.5 text-sm" />
-          <span class="leading-snug"><strong>Cierre transparente:</strong> declara en 1–2 líneas qué se omitió o no se verificó y qué riesgo implica.</span>
+          <span class="leading-snug"><strong>Cierre transparente:</strong> declara en 1–2 líneas qué se omitió o no se verificó y el riesgo remanente tras los cambios.</span>
         </div>
       </div>
     </div>
@@ -360,6 +416,6 @@ level: 2
 <div class="mt-3 rounded-xl bg-[#1D1A1B] text-white px-4 py-2.5 border border-[#8A0E12]/35 flex items-center justify-between gap-4">
   <div class="flex items-center gap-2.5 text-xs text-neutral-100">
     <carbon:bot class="text-[#f5989b] text-base shrink-0" />
-    <span><span class="font-bold text-white">Síntesis del uso de IA:</span> contexto vivo en <span class="font-mono font-semibold text-[#f5989b]">AGENTS.md</span> + requisitos como fuente de verdad + skills especializadas = código consistente, económico y auditable.</span>
+    <span><span class="font-bold text-white">Síntesis del uso de IA:</span> agentes en IDE/CLI + contexto preciso y modo Plan opcional + <span class="font-mono font-semibold text-[#f5989b]">AGENTS.md</span> y requisitos como guía + revisión humana con evidencia = cambios útiles y auditables.</span>
   </div>
 </div>
