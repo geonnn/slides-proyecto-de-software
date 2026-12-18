@@ -2,9 +2,13 @@
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
 
-interface Capa {
+// Una parte de MVC, como la presenta la clase 8
+interface Parte {
+  letra: 'M' | 'V' | 'C'
   nombre: string
-  ruta: string
+  rol: string
+  rutas: string
+  peso: number
 }
 
 interface Etapa {
@@ -13,9 +17,10 @@ interface Etapa {
   titulo: string
   detalle: string
   etiquetaCapas: string
+  clase: string
   tag: string
   fecha: string
-  capas: Capa[]
+  partes: Parte[]
 }
 
 interface Integrante {
@@ -33,15 +38,14 @@ const etapas: Etapa[] = [
     titulo: 'App privada y API',
     detalle:
       'Cada uno se hizo cargo de su módulo en todas las capas, del modelo a la vista: así avanzábamos en paralelo sin pisarnos.',
-    etiquetaCapas: 'Un módulo, de punta a punta',
+    etiquetaCapas: 'Cada módulo, en las tres partes de MVC',
+    clase: 'Clase 8 · MVC',
     tag: 'v1.0.0',
     fecha: '16/10',
-    capas: [
-      { nombre: 'Modelo', ruta: 'core/modelos' },
-      { nombre: 'Servicio', ruta: 'core/servicios' },
-      { nombre: 'Validación', ruta: 'core/validaciones' },
-      { nombre: 'API', ruta: 'web/api' },
-      { nombre: 'Vista', ruta: 'templates' },
+    partes: [
+      { letra: 'M', nombre: 'Modelo', rol: 'datos y reglas', rutas: 'core/modelos · servicios · validaciones', peso: 1.3 },
+      { letra: 'V', nombre: 'Vista', rol: 'arma el HTML', rutas: 'web/templates', peso: 0.9 },
+      { letra: 'C', nombre: 'Controlador', rol: 'interpreta HTTP', rutas: 'web/controllers · web/api', peso: 1.1 },
     ],
   },
   {
@@ -49,15 +53,15 @@ const etapas: Etapa[] = [
     corto: 'Etapa 2 · Vue',
     titulo: 'Portal y ampliación de la API',
     detalle:
-      'Cada uno tomó un tramo del circuito del portal y amplió la API de su módulo, cuidando que la carga quedara pareja.',
-    etiquetaCapas: 'Un tramo del circuito',
+      'Cada uno tomó un tramo del portal y amplió su módulo en la API, con carga pareja. La API responde JSON y la vista la arma Vue.',
+    etiquetaCapas: 'La vista del portal pasa a Vue',
+    clase: 'Clases 8 y 12 · MVC y Vue',
     tag: 'V2.0.0',
     fecha: '20/11',
-    capas: [
-      { nombre: 'API ampliada', ruta: 'web/api' },
-      { nombre: 'Servicio', ruta: 'servicio.js' },
-      { nombre: 'Vistas', ruta: 'vistas/*.vue' },
-      { nombre: 'Rutas por rol', ruta: 'rutas.js' },
+    partes: [
+      { letra: 'M', nombre: 'Modelo', rol: 'ampliado', rutas: 'core/modelos · servicios', peso: 1.3 },
+      { letra: 'V', nombre: 'Vista', rol: 'portal en Vue', rutas: 'vistas/*.vue · rutas.js', peso: 0.9 },
+      { letra: 'C', nombre: 'Controlador', rol: 'responde JSON', rutas: 'web/api', peso: 1.1 },
     ],
   },
 ]
@@ -131,7 +135,7 @@ function claseCelda(indice: number) {
     <!-- Integrantes × etapas: cada click suma una etapa con lo que tomó cada uno -->
     <div class="rounded-xl bg-white border border-[#8A0E12]/18 shadow-sm px-3 pt-2.5 pb-1.5">
       <div class="grid" :style="columnas">
-        <div class="flex items-end pb-2 pl-1 text-[10px] font-semibold uppercase tracking-wider text-[#606062]">
+        <div class="flex items-end pb-2 pl-1 text-[11px] font-semibold uppercase tracking-wider text-[#606062]">
           Integrante
         </div>
         <button
@@ -142,23 +146,23 @@ function claseCelda(indice: number) {
           :class="claseEncabezado(etapa.id)"
           @click="irAPaso(etapa.id)"
         >
-          <span class="font-mono text-[11px] font-bold truncate">{{ etapa.corto }}</span>
-          <span class="font-mono text-[10px] opacity-80 shrink-0">{{ etapa.tag }}</span>
+          <span class="font-mono text-[12px] font-bold truncate">{{ etapa.corto }}</span>
+          <span class="font-mono text-[11px] opacity-80 shrink-0">{{ etapa.tag }}</span>
         </button>
 
         <template v-for="persona in integrantes" :key="persona.iniciales">
-          <div class="flex items-center gap-2 py-1.5 pl-1 border-t border-neutral-100">
+          <div class="flex items-center gap-2 py-1 pl-1 border-t border-neutral-100">
             <span
-              class="w-6 h-6 rounded-full bg-[#8A0E12] text-white font-mono text-[9.5px] font-bold flex items-center justify-center shrink-0"
+              class="w-6 h-6 rounded-full bg-[#8A0E12] text-white font-mono text-[10.5px] font-bold flex items-center justify-center shrink-0"
             >
               {{ persona.iniciales }}
             </span>
-            <span class="text-[12px] font-semibold text-[#201E1E] leading-tight truncate">{{ persona.nombre }}</span>
+            <span class="text-[13px] font-semibold text-[#201E1E] leading-tight truncate">{{ persona.nombre }}</span>
           </div>
           <div
             v-for="(tarea, i) in persona.tareas"
             :key="i"
-            class="flex items-center px-3.5 py-1.5 border-t border-neutral-100 text-[12.5px] leading-snug transition-all duration-500"
+            class="flex items-center px-3.5 py-1 border-t border-neutral-100 text-[13.5px] leading-snug transition-all duration-500"
             :class="claseCelda(i)"
           >
             {{ tarea }}
@@ -167,20 +171,42 @@ function claseCelda(indice: number) {
       </div>
     </div>
 
-    <!-- Qué abarcaba la parte de cada uno en la etapa activa -->
-    <div class="rounded-xl bg-[#FCF8F8] border border-[#8A0E12]/18 px-4 py-2 flex items-center gap-3">
+    <!-- Qué abarcaba la parte de cada uno, leído como MVC -->
+    <div class="rounded-xl bg-[#FCF8F8] border border-[#8A0E12]/18 px-4 pt-1.5 pb-2">
       <Transition name="rm-capas" mode="out-in">
-        <div :key="paso" class="flex items-center gap-2 flex-1 min-w-0">
-          <div class="shrink-0 w-24 mr-1 text-[10px] font-bold uppercase tracking-wider text-[#8A0E12] leading-tight">
-            {{ etapaActiva.etiquetaCapas }}
+        <div :key="paso">
+          <div class="flex items-center justify-between gap-3 mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#8A0E12] leading-tight">
+              {{ etapaActiva.etiquetaCapas }}
+            </span>
+            <span
+              class="shrink-0 inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#8A0E12]/30 bg-white font-mono text-[10px] font-semibold text-[#8A0E12]"
+            >
+              <carbon-education class="shrink-0" />
+              {{ etapaActiva.clase }}
+            </span>
           </div>
-          <template v-for="(capa, i) in etapaActiva.capas" :key="capa.nombre">
-            <div class="flex-1 min-w-0 rounded-lg bg-white border border-[#8A0E12]/16 px-2 py-1 text-center shadow-sm">
-              <div class="text-[12px] font-bold text-[#201E1E] leading-tight truncate">{{ capa.nombre }}</div>
-              <div class="font-mono text-[10px] text-[#606062] leading-tight mt-0.5 truncate">{{ capa.ruta }}</div>
+          <div class="flex items-stretch gap-2">
+            <div
+              v-for="parte in etapaActiva.partes"
+              :key="parte.letra"
+              class="min-w-0 rounded-lg bg-white border border-[#8A0E12]/16 px-2 py-1 shadow-sm flex items-center gap-2"
+              :style="{ flex: parte.peso }"
+            >
+              <span
+                class="shrink-0 w-6 h-6 rounded-md bg-[#8A0E12] text-white font-mono text-[13px] font-bold flex items-center justify-center"
+              >
+                {{ parte.letra }}
+              </span>
+              <div class="min-w-0">
+                <div class="text-[13px] leading-tight truncate">
+                  <span class="font-bold text-[#201E1E]">{{ parte.nombre }}</span>
+                  <span class="text-[#606062]"> · {{ parte.rol }}</span>
+                </div>
+                <div class="font-mono text-[11px] text-[#606062] leading-tight mt-0.5 truncate">{{ parte.rutas }}</div>
+              </div>
             </div>
-            <span v-if="i < etapaActiva.capas.length - 1" class="shrink-0 text-xs text-[#8A0E12]/45">→</span>
-          </template>
+          </div>
         </div>
       </Transition>
     </div>
@@ -191,18 +217,18 @@ function claseCelda(indice: number) {
     >
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 mb-0.5">
-          <span class="px-2 py-0.5 rounded bg-[#8A0E12] text-white font-mono text-[10.5px] font-bold">
+          <span class="px-2 py-0.5 rounded bg-[#8A0E12] text-white font-mono text-[11.5px] font-bold">
             Paso {{ paso + 1 }} / {{ etapas.length }}
           </span>
-          <span class="text-xs font-bold text-white tracking-tight">{{ etapaActiva.titulo }}</span>
+          <span class="text-[13px] font-bold text-white tracking-tight">{{ etapaActiva.titulo }}</span>
         </div>
         <Transition name="rm-detalle" mode="out-in">
-          <p :key="paso" class="text-[11.5px] text-neutral-200 !leading-snug !my-0">{{ etapaActiva.detalle }}</p>
+          <p :key="paso" class="text-[12.5px] text-neutral-200 !leading-snug !my-0">{{ etapaActiva.detalle }}</p>
         </Transition>
       </div>
       <div class="shrink-0 rounded-lg bg-white/8 border border-white/15 px-3 py-1.5 text-right">
-        <div class="text-[9.5px] uppercase tracking-wider text-neutral-400 font-semibold">Cierre en main</div>
-        <div class="font-mono text-[11px] text-emerald-300 font-semibold mt-0.5">
+        <div class="text-[10.5px] uppercase tracking-wider text-neutral-400 font-semibold">Cierre en main</div>
+        <div class="font-mono text-[12px] text-emerald-300 font-semibold mt-0.5">
           {{ etapaActiva.tag }} · {{ etapaActiva.fecha }}
         </div>
       </div>

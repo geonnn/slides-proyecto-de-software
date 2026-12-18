@@ -10,7 +10,6 @@ interface Acuerdo {
   cifraTexto: string
   detalle: string
   codigo: string
-  clase: string
 }
 
 const { $clicks, $nav, $page } = useSlideContext()
@@ -23,9 +22,8 @@ const acuerdos: Acuerdo[] = [
     cifra: '73',
     cifraTexto: 'rutas protegidas',
     detalle:
-      'Elegimos JWT en una cookie HttpOnly con token CSRF, la opción de la clase 14 que JavaScript no puede leer. En Flask, un mismo decorador valida los permisos; en Vue, un guard revisa sesión y rol antes de cada pantalla.',
+      'Elegimos JWT en una cookie HttpOnly con token CSRF, que JavaScript no puede leer. En Flask, un mismo decorador valida los permisos; en Vue, un guard revisa sesión y rol antes de cada pantalla.',
     codigo: '@requiere_permiso · guards.js',
-    clase: 'Clases 4 y 14 · JWT',
   },
   {
     id: 1,
@@ -34,9 +32,8 @@ const acuerdos: Acuerdo[] = [
     cifra: '6/6',
     cifraTexto: 'módulos del portal',
     detalle:
-      'Todas las llamadas del portal pasan por el mismo cliente, que traduce cada código como vimos en clase: un 401 lleva al login, un 409 hace recargar los datos y un 503 muestra el mantenimiento. Las vistas no repiten esa lógica.',
+      'Todas las llamadas del portal pasan por el mismo cliente, que traduce cada código: un 401 lleva al login, un 409 hace recargar los datos y un 503 muestra el mantenimiento. Las vistas no repiten esa lógica.',
     codigo: 'api/cliente.js',
-    clase: 'Clases 9 y 11 · HTTP',
   },
   {
     id: 2,
@@ -45,9 +42,8 @@ const acuerdos: Acuerdo[] = [
     cifra: '1',
     cifraTexto: 'comando para todo',
     detalle:
-      'Docker Compose levanta PostgreSQL, pgAdmin, el backend y el portal, y cada servicio toma su configuración de variables de entorno, como en la clase de ORM. Los cinco trabajamos sobre el mismo entorno.',
+      'Docker Compose levanta PostgreSQL, pgAdmin, el backend y el portal, y cada servicio toma su configuración de variables de entorno. Los cinco trabajamos sobre el mismo entorno.',
     codigo: 'docker compose up',
-    clase: 'Clase 8 · .env',
   },
   {
     id: 3,
@@ -56,9 +52,8 @@ const acuerdos: Acuerdo[] = [
     cifra: '4',
     cifraTexto: 'pasos por módulo',
     detalle:
-      'Cuando algo se repetía, alguien armaba la base y el resto la seguía: el layout, el cliente y dos guías. Y como propone la clase 10, el estilo lo controla la máquina: ESLint, oxlint y Prettier en todo el portal.',
+      'Cuando algo se repetía, alguien armaba la base y el resto la seguía: el layout, el cliente y dos guías. Y el estilo lo controla la máquina: ESLint, oxlint y Prettier en todo el portal.',
     codigo: 'GUIA-CLIENTE.md · GUIA-CSS.md',
-    clase: 'Clase 10 · linters',
   },
 ]
 
@@ -98,14 +93,14 @@ function claseTarjeta(indice: number) {
       >
         <div>
           <div class="flex items-center justify-between mb-2.5">
-            <span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-[#201E1E] text-white">cada semana</span>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#606062]">Coordinación</span>
+            <span class="font-mono font-bold text-[13px] px-2 py-0.5 rounded bg-[#201E1E] text-white">cada semana</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#606062]">Coordinación</span>
           </div>
-          <div class="flex items-center gap-1.5 text-[14px] font-semibold text-[#201E1E] mb-2.5">
+          <div class="flex items-center gap-1.5 text-[15px] font-semibold text-[#201E1E] mb-2.5">
             <carbon-calendar class="shrink-0" />
             <span>Reunión de equipo</span>
           </div>
-          <div class="space-y-2.5 text-[12.5px] text-[#201E1E]">
+          <div class="space-y-2.5 text-[13.5px] text-[#201E1E]">
             <div class="flex items-start gap-1.5">
               <carbon-checkmark-outline class="text-[#8A0E12] shrink-0 mt-0.5" />
               <span class="leading-snug">Avances y trabas de cada módulo</span>
@@ -120,7 +115,7 @@ function claseTarjeta(indice: number) {
             </div>
           </div>
         </div>
-        <div class="mt-3 pt-2.5 border-t border-neutral-100 text-[11px] text-[#606062] leading-snug">
+        <div class="mt-3 pt-2.5 border-t border-neutral-100 text-[12px] text-[#606062] leading-snug">
           <strong class="text-[#201E1E]">Dudas abiertas:</strong> a consulta con el ayudante, con las respuestas
           registradas para todo el grupo.
         </div>
@@ -128,7 +123,7 @@ function claseTarjeta(indice: number) {
 
       <!-- Lo que salía de la reunión: piezas comunes, una por acuerdo -->
       <div class="col-span-8 flex flex-col">
-        <div class="flex items-center gap-2 mb-2 text-[10.5px] font-bold uppercase tracking-wider text-[#8A0E12]">
+        <div class="flex items-center gap-2 mb-2 text-[11.5px] font-bold uppercase tracking-wider text-[#8A0E12]">
           <span>Se decide en la reunión</span>
           <span class="text-[#8A0E12]/40">→</span>
           <span>se resuelve una vez, como pieza común</span>
@@ -145,30 +140,19 @@ function claseTarjeta(indice: number) {
             <div class="min-w-0">
               <div class="flex items-center gap-2 mb-1.5">
                 <span
-                  class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded transition-colors duration-300"
+                  class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded transition-colors duration-300"
                   :class="estado(acuerdo.id) === 'activo' ? 'bg-[#8A0E12] text-white' : 'bg-neutral-100 text-[#606062]'"
                 >
                   0{{ acuerdo.id + 1 }}
                 </span>
                 <span
-                  class="text-[14px] font-bold transition-colors duration-300"
+                  class="text-[15px] font-bold transition-colors duration-300"
                   :class="estado(acuerdo.id) === 'activo' ? 'text-[#8A0E12]' : 'text-[#201E1E]'"
                 >
                   {{ acuerdo.titulo }}
                 </span>
               </div>
-              <p class="text-[12.5px] text-[#201E1E] !leading-snug !my-0">{{ acuerdo.resumen }}</p>
-              <span
-                class="inline-flex items-center gap-1 mt-1.5 px-1.5 py-0.5 rounded border font-mono text-[9.5px] font-semibold transition-colors duration-300"
-                :class="
-                  estado(acuerdo.id) === 'activo'
-                    ? 'border-[#8A0E12]/35 bg-white text-[#8A0E12]'
-                    : 'border-neutral-200 bg-neutral-50 text-[#606062]'
-                "
-              >
-                <carbon-education class="shrink-0" />
-                {{ acuerdo.clase }}
-              </span>
+              <p class="text-[13.5px] text-[#201E1E] !leading-snug !my-0">{{ acuerdo.resumen }}</p>
             </div>
             <div class="shrink-0 w-[68px] text-right">
               <div
@@ -177,7 +161,7 @@ function claseTarjeta(indice: number) {
               >
                 {{ acuerdo.cifra }}
               </div>
-              <div class="text-[9.5px] text-[#606062] leading-tight mt-1">{{ acuerdo.cifraTexto }}</div>
+              <div class="text-[10.5px] text-[#606062] leading-tight mt-1">{{ acuerdo.cifraTexto }}</div>
             </div>
           </button>
         </div>
@@ -190,19 +174,19 @@ function claseTarjeta(indice: number) {
     >
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 mb-0.5">
-          <span class="px-2 py-0.5 rounded bg-[#8A0E12] text-white font-mono text-[10.5px] font-bold">
+          <span class="px-2 py-0.5 rounded bg-[#8A0E12] text-white font-mono text-[11.5px] font-bold">
             Acuerdo {{ paso + 1 }} / {{ acuerdos.length }}
           </span>
-          <span class="text-xs font-bold text-white tracking-tight">{{ activo.titulo }}</span>
+          <span class="text-[13px] font-bold text-white tracking-tight">{{ activo.titulo }}</span>
         </div>
         <Transition name="ac-detalle" mode="out-in">
-          <p :key="paso" class="text-[12px] text-neutral-200 !leading-snug !my-0">{{ activo.detalle }}</p>
+          <p :key="paso" class="text-[13px] text-neutral-200 !leading-snug !my-0">{{ activo.detalle }}</p>
         </Transition>
       </div>
       <div class="shrink-0 rounded-lg bg-white/8 border border-white/15 px-3 py-1.5 text-right">
-        <div class="text-[9.5px] uppercase tracking-wider text-neutral-400 font-semibold">En el código</div>
+        <div class="text-[10.5px] uppercase tracking-wider text-neutral-400 font-semibold">En el código</div>
         <Transition name="ac-detalle" mode="out-in">
-          <div :key="paso" class="font-mono text-[11px] text-[#f5989b] font-semibold mt-0.5">{{ activo.codigo }}</div>
+          <div :key="paso" class="font-mono text-[12px] text-[#f5989b] font-semibold mt-0.5">{{ activo.codigo }}</div>
         </Transition>
       </div>
     </div>
